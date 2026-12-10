@@ -1,0 +1,23 @@
+{
+  "name": "decision-memory",
+  "version": "1.0.0",
+  "description": "Decision Memory: a Forge app that remembers what your team already decided and warns when new work reopens it.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "npm run build:test && node --test test/*.test.js",
+    "lint": "forge lint",
+    "build:test": "esbuild test/entry.js --bundle --platform=node --format=esm --outfile=.test-build/index.mjs --alias:@forge/kvs=./test/fakes/kvs.js --alias:@forge/api=./test/fakes/api.js --alias:@forge/resolver=./test/fakes/resolver.js --log-level=warning"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/bridge": "^7.5.0",
+    "@forge/kvs": "^2.1.4",
+    "@forge/react": "^12.6.1",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
