@@ -28,3 +28,5 @@ async function handle(path, opts = {}) {
   return res(404, { path });
 }
 export default { asApp: () => ({ requestJira: handle, requestConfluence: handle }), asUser: () => ({ requestJira: handle, requestConfluence: handle }) };
+export const privacyResponses = { list: [] };
+export const privacy = { reportPersonalData: async (accounts) => privacyResponses.list.filter((r) => accounts.some((a) => a.accountId === r.accountId)) };

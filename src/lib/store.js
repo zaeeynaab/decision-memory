@@ -70,6 +70,7 @@ export async function createDecision(input, { accountId } = {}) {
     tags: toList(input.tags).slice(0, 10),
     status: 'active',
     decidedBy: clean(input.decidedBy, 200),
+    decidedById: clean(input.decidedById, 128) || null,
     decidedOn: clean(input.decidedOn, 40) || now.slice(0, 10),
     sourceUrl: clean(input.sourceUrl, 500),
     sourceType: clean(input.sourceType, 40) || 'manual',

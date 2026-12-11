@@ -120,7 +120,7 @@ export async function importFromConfluence({ spaceKey, sinceDays, limit = 100, a
         if (d && !d.rationale) await updateDecision(d.id, { rationale: c.rationale }, { accountId });
         continue;
       }
-      const res = await createDecision({ ...c, decidedBy: author }, { accountId });
+      const res = await createDecision({ ...c, decidedBy: author, decidedById: page.authorId || null }, { accountId });
       await markImported(sourceKey, res.decision.id);
       if (res.created) imported.push({ id: res.decision.id, title: res.decision.title, page: page.title, url: page.url });
       else duplicates.push({ id: res.decision.id, page: page.title });

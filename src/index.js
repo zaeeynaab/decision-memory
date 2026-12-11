@@ -18,6 +18,7 @@ import {
   readPageForAgent,
 } from './lib/service.js';
 import { getIssue } from './lib/atlassian.js';
+import { runPersonalDataReport } from './lib/privacy.js';
 
 // ---------- helpers ----------
 
@@ -164,6 +165,14 @@ export async function scheduledImport() {
     console.log(`Scheduled import: ${res.imported.length} new decisions from ${res.pagesScanned} pages`);
   } catch (e) {
     console.error('Scheduled import failed', e);
+  }
+}
+
+export async function personalDataReport() {
+  try {
+    await runPersonalDataReport();
+  } catch (e) {
+    console.error('Personal data report failed', e);
   }
 }
 

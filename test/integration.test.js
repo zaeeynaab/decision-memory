@@ -59,3 +59,12 @@ test('unrelated issue gets no comment and an empty panel', async () => {
   const panel = await app.uiHandler.issuePanel({ context: { extension: { issue: { key: 'ENG-8' } } } });
   assert.equal(panel.matches.length, 0);
 });
+
+test('personal data report scrubs closed accounts', async () => {
+  const kvsMod = await import('../.test-build/index.mjs');
+  app.__fakes.privacyResponses.list = [{ accountId: 'acc-1', status: 'closed' }];
+  const res = await app.personalDataReport();
+  const found = await app.actionFindDecisions({ query: 'what database for the user service' });
+  assert.equal(found.decisions[0].decidedBy, undefined, 'name of the closed account is gone');
+  assert.ok(kvsMod);
+});

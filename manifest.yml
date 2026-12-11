@@ -219,6 +219,9 @@ modules:
     - key: confluence-import
       function: scheduled-import-fn
       interval: fiveMinute
+    - key: personal-data-report
+      function: personal-data-report-fn
+      interval: day
 
   function:
     - key: ui-resolver
@@ -239,6 +242,8 @@ modules:
       handler: index.onIssueEvent
     - key: scheduled-import-fn
       handler: index.scheduledImport
+    - key: personal-data-report-fn
+      handler: index.personalDataReport
 
 resources:
   - key: panel
