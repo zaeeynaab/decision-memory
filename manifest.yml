@@ -216,9 +216,9 @@ modules:
         - avi:jira:updated:issue
 
   scheduledTrigger:
-    - key: hourly-confluence-import
+    - key: confluence-import
       function: scheduled-import-fn
-      interval: hour
+      interval: fiveMinute
 
   function:
     - key: ui-resolver

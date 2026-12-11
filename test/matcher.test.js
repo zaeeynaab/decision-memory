@@ -106,3 +106,7 @@ test('extracts native decision items and statements from Confluence storage', ()
 test('titleFrom makes a short title', () => {
   assert.equal(titleFrom('we decided to keep the monolith until Q3'), 'Keep the monolith until Q3');
 });
+
+test('titleFrom handles "decided against" and drops the reason', () => {
+  assert.equal(titleFrom('We decided against LaunchDarkly for the mobile apps because the SDK is big'), 'No LaunchDarkly for the mobile apps');
+});

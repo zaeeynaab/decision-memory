@@ -170,7 +170,7 @@ function ImportPanel({ onImported }) {
   return (
     <Stack space="space.100">
       <Text>
-        Scan Confluence for decisions: native decision items, "Decision:" lines, and sentences like "we decided to…". Re-running is safe: anything already imported is skipped. New pages are also scanned automatically every hour.
+        Scan Confluence for decisions: native decision items, "Decision:" lines, and sentences like "we decided to…". Re-running is safe: anything already imported is skipped. New and edited pages are also scanned automatically every few minutes.
       </Text>
       <Label labelFor="space">Space key (optional, blank for all spaces)</Label>
       <Textfield id="space" value={space} onChange={(e) => setSpace(e.target.value)} placeholder="ENG" />

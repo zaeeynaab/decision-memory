@@ -24,7 +24,7 @@ against it.
 
 | Feature | What it does |
 |---|---|
-| **Automatic capture** | Scans Confluence for native decision items, `Decision:` lines and sentences like "we decided to…". Records who decided, when, the source page, and the **options the decision ruled out** ("instead of MongoDB", "decided against LaunchDarkly"). Runs hourly and on demand, and never imports the same thing twice. |
+| **Automatic capture** | Scans Confluence for native decision items, `Decision:` lines and sentences like "we decided to…". Records who decided, when, the source page, and the **options the decision ruled out** ("instead of MongoDB", "decided against LaunchDarkly"). Runs every few minutes and on demand, and never imports the same thing twice. |
 | **Conflict warnings in Jira** | When an issue is created or its summary or description changes, Decision Memory checks it against the log. If the issue brings back a ruled-out option, it posts **one** warning comment with the decision, the reason and a link to the source. |
 | **Issue panel** | Every issue shows the decisions it conflicts with or relates to. One click marks a conflict as an **intentional revisit**, which stops the warning and records the revisit in the decision's history. |
 | **Decision Log page** | Search, log, supersede and review every decision, import from Confluence, and paste a proposal to see which decisions it touches before anyone writes a ticket. |

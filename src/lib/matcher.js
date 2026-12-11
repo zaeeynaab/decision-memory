@@ -229,7 +229,9 @@ export function extractDecisionsFromStorage(storage) {
 /** Short title from a decision sentence. */
 export function titleFrom(text, maxWords = 9) {
   const words = String(text || '')
+    .replace(/^(?:we|the team)\s+(?:have\s+)?(?:decided|agreed)\s+against\s+/i, 'No ')
     .replace(/^(?:we|the team)\s+(?:have\s+)?(?:decided|agreed|chose|chosen)\s+(?:to|that|on)\s+/i, '')
+    .replace(/\s+because\b.*$/i, '')
     .replace(/\s+/g, ' ')
     .trim()
     .split(' ');

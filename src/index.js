@@ -160,7 +160,7 @@ export async function onIssueEvent(event) {
 
 export async function scheduledImport() {
   try {
-    const res = await importFromConfluence({ sinceDays: 2, limit: 25 });
+    const res = await importFromConfluence({ sinceDays: 1, limit: 25 });
     console.log(`Scheduled import: ${res.imported.length} new decisions from ${res.pagesScanned} pages`);
   } catch (e) {
     console.error('Scheduled import failed', e);

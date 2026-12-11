@@ -1,15 +1,19 @@
 // Seeds a demo site with decision pages in Confluence and test issues in Jira.
 // Usage: SITE=https://your-site.atlassian.net node scripts/seed-demo.mjs pages|issues
+//    or: CLOUD_ID=<id> node scripts/seed-demo.mjs pages|issues   (goes through the api.atlassian.com gateway)
 // Auth: Basic auth header from env ATLASSIAN_AUTH ("email:token"), or injected by a proxy.
 const SITE = process.env.SITE;
+const CLOUD_ID = process.env.CLOUD_ID;
 const phase = process.argv[2] || 'pages';
-if (!SITE) throw new Error('Set SITE=https://<site>.atlassian.net');
+if (!SITE && !CLOUD_ID) throw new Error('Set SITE=https://<site>.atlassian.net or CLOUD_ID=<cloud id>');
+const base = (path) =>
+  CLOUD_ID ? `https://api.atlassian.com/ex/${path.startsWith('/wiki') ? 'confluence' : 'jira'}/${CLOUD_ID}${path}` : SITE + path;
 
 const headers = { 'Content-Type': 'application/json', Accept: 'application/json' };
 if (process.env.ATLASSIAN_AUTH) headers.Authorization = `Basic ${Buffer.from(process.env.ATLASSIAN_AUTH).toString('base64')}`;
 
 async function call(method, path, body) {
-  const res = await fetch(SITE + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  const res = await fetch(base(path), { method, headers, body: body ? JSON.stringify(body) : undefined });
   const text = await res.text();
   if (!res.ok) throw new Error(`${method} ${path} -> ${res.status}: ${text.slice(0, 400)}`);
   return text ? JSON.parse(text) : null;
