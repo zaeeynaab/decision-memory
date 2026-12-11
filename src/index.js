@@ -159,7 +159,13 @@ export async function onIssueEvent(event) {
   }
 }
 
-export async function scheduledImport() {
+/** The Jira installation owns the decision log; the Confluence installation only grants page access. */
+function isConfluenceInstall(context) {
+  return /confluence/i.test(String((context && (context.installContext || context.installation?.contexts?.[0])) || ''));
+}
+
+export async function scheduledImport(event, context) {
+  if (isConfluenceInstall(context)) return;
   try {
     const res = await importFromConfluence({ sinceDays: 1, limit: 25 });
     console.log(`Scheduled import: ${res.imported.length} new decisions from ${res.pagesScanned} pages`);
