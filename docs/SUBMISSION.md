@@ -1,6 +1,6 @@
 # Decision Memory: Codegeist 2026 submission kit
 
-Deadline: **22 December 2026, 12:00 PST = 21:00 West Africa Time.** Save a Devpost draft early.
+Deadline: **22 December 2026, 12:00 PST.** Convert to your local time. Save a Devpost draft early.
 
 ---
 
