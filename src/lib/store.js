@@ -120,6 +120,9 @@ export async function deleteDecision(id) {
 export async function wasImported(sourceKey) {
   return Boolean(await kvs.get(SOURCE_PREFIX + sourceKey));
 }
+export async function importedRecord(sourceKey) {
+  return (await kvs.get(SOURCE_PREFIX + sourceKey)) || null;
+}
 export async function markImported(sourceKey, decisionId) {
   await kvs.set(SOURCE_PREFIX + sourceKey, { decisionId, at: new Date().toISOString() });
 }

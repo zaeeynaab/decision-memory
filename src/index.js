@@ -125,7 +125,7 @@ export const actionImportConfluence = (payload, context) =>
     importFromConfluence({
       spaceKey: payload.spaceKey,
       sinceDays: payload.sinceDays,
-      limit: 25,
+      limit: 100,
       accountId: accountIdOf(payload, context),
     })
   );

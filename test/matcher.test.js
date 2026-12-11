@@ -110,3 +110,10 @@ test('titleFrom makes a short title', () => {
 test('titleFrom handles "decided against" and drops the reason', () => {
   assert.equal(titleFrom('We decided against LaunchDarkly for the mobile apps because the SDK is big'), 'No LaunchDarkly for the mobile apps');
 });
+
+test('splitRationale pulls out the reason', async () => {
+  const { splitRationale } = await import('../src/lib/matcher.js');
+  assert.equal(splitRationale('Use PostgreSQL instead of MongoDB, because billing needs transactions.').rationale, 'Billing needs transactions.');
+  assert.equal(splitRationale('Keep the monolith until Q3; the team is too small.').rationale, 'The team is too small.');
+  assert.equal(splitRationale('Version APIs in the URL path').rationale, '');
+});

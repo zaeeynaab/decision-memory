@@ -1,6 +1,6 @@
 // Thin wrappers over the Jira and Confluence REST APIs used by Decision Memory.
 import api, { route } from '@forge/api';
-import { storageToText, extractDecisionsFromStorage, titleFrom } from './matcher.js';
+import { storageToText, extractDecisionsFromStorage, titleFrom, splitRationale } from './matcher.js';
 
 let cachedBase = null;
 
@@ -122,22 +122,29 @@ export async function commentConflicts(issueKey, matches, base) {
   return base;
 }
 
-/** Find Confluence pages that probably contain decisions. */
+/**
+ * Recently edited Confluence pages, newest first. The extractor decides which ones hold decisions:
+ * keyword CQL misses native decision items, so we scan instead of pre-filtering.
+ */
 export async function searchDecisionPages({ spaceKey, sinceDays = 3650, limit = 25 } = {}) {
-  const clauses = [
-    'type = page',
-    `lastmodified >= now("-${Math.max(1, Math.min(Number(sinceDays) || 3650, 3650))}d")`,
-    '(label in ("decision","decisions","adr","decision-log") OR title ~ "decision" OR title ~ "ADR" OR text ~ "\\"we decided\\"" OR text ~ "\\"decided to\\"" OR text ~ "\\"agreed to\\"" OR macro = "decision-list")',
-  ];
+  const days = Math.max(1, Math.min(Number(sinceDays) || 3650, 3650));
+  const clauses = ['type = page', `lastmodified >= now("-${days}d")`];
   if (spaceKey && /^[A-Za-z0-9~_-]+$/.test(spaceKey)) clauses.push(`space = "${spaceKey}"`);
-  const cql = clauses.join(' AND ');
-  const res = await api
-    .asApp()
-    .requestConfluence(route`/wiki/rest/api/search?cql=${cql}&limit=${Math.min(Number(limit) || 25, 50)}`);
-  const data = await json(res, 'Confluence search');
-  return (data.results || [])
-    .filter((r) => r.content && r.content.id)
-    .map((r) => ({ id: r.content.id, title: r.content.title || r.title, webui: (r.content._links && r.content._links.webui) || r.url }));
+  const cql = `${clauses.join(' AND ')} ORDER BY lastmodified DESC`;
+  const want = Math.min(Number(limit) || 25, 200);
+  const out = [];
+  let start = 0;
+  while (out.length < want) {
+    const size = Math.min(50, want - out.length);
+    const res = await api.asApp().requestConfluence(route`/wiki/rest/api/search?cql=${cql}&limit=${size}&start=${start}`);
+    const data = await json(res, 'Confluence search');
+    const batch = (data.results || []).filter((r) => r.content && r.content.id);
+    for (const r of batch) out.push({ id: r.content.id, title: r.content.title || r.title, webui: (r.content._links && r.content._links.webui) || r.url });
+    if ((data.results || []).length < size) break;
+    start += size;
+  }
+  console.log(`Confluence search (${cql}) returned ${out.length} page(s)`);
+  return out;
 }
 
 export async function getPage(pageId) {
@@ -170,7 +177,7 @@ export function decisionCandidatesFromPage(page) {
   return extractDecisionsFromStorage(page.storage).map((c) => ({
     title: titleFrom(c.text),
     decision: c.text,
-    rationale: '',
+    rationale: splitRationale(c.text).rationale,
     decidedOn: (page.lastModified || page.createdAt || '').slice(0, 10),
     sourceUrl: page.url,
     sourceType: 'confluence',

@@ -239,3 +239,12 @@ export function titleFrom(text, maxWords = 9) {
   const titled = t.charAt(0).toUpperCase() + t.slice(1);
   return words.length > maxWords ? `${titled}…` : titled;
 }
+
+/** Split "X because Y" / "X; Y" into the decision and its reason. */
+export function splitRationale(text) {
+  const t = String(text || '').trim();
+  const m = /^(.*?)(?:,?\s+(?:because|since|as)\s+|;\s+|\s+[-–—]\s+)(.{8,})$/i.exec(t);
+  if (!m || m[1].length < 8) return { decision: t, rationale: '' };
+  const reason = m[2].replace(/[.\s]+$/, '');
+  return { decision: t, rationale: reason.charAt(0).toUpperCase() + reason.slice(1) + '.' };
+}

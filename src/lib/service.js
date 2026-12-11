@@ -4,6 +4,8 @@ import {
   listDecisions,
   createDecision,
   wasImported,
+  importedRecord,
+  updateDecision,
   markImported,
   acknowledgedFor,
   hashText,
@@ -95,7 +97,7 @@ export async function checkIssueAndFlag(issueKey) {
 }
 
 /** Pull decisions out of Confluence pages into the log. Safe to run repeatedly. */
-export async function importFromConfluence({ spaceKey, sinceDays, limit = 25, accountId } = {}) {
+export async function importFromConfluence({ spaceKey, sinceDays, limit = 100, accountId } = {}) {
   const pages = await searchDecisionPages({ spaceKey, sinceDays, limit });
   const imported = [];
   const duplicates = [];
@@ -111,7 +113,13 @@ export async function importFromConfluence({ spaceKey, sinceDays, limit = 25, ac
     for (const c of decisionCandidatesFromPage(page)) {
       candidatesSeen++;
       const sourceKey = `${page.id}:${hashText(c.decision)}`;
-      if (await wasImported(sourceKey)) continue;
+      const prior = await importedRecord(sourceKey);
+      if (prior) {
+        // Backfill a reason for decisions imported before reasons were extracted.
+        const d = c.rationale ? await getDecision(prior.decisionId) : null;
+        if (d && !d.rationale) await updateDecision(d.id, { rationale: c.rationale }, { accountId });
+        continue;
+      }
       const res = await createDecision({ ...c, decidedBy: author }, { accountId });
       await markImported(sourceKey, res.decision.id);
       if (res.created) imported.push({ id: res.decision.id, title: res.decision.title, page: page.title, url: page.url });
