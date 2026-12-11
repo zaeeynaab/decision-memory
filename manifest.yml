@@ -2,7 +2,8 @@ modules:
   rovo:agent:
     - key: decision-keeper
       name: Decision Keeper
-      description: Remembers what your team already decided, why, and what was ruled out. Warns when new work reopens a past decision.
+      description: Remembers what your team already decided, why, and what was ruled
+        out. Warns when new work reopens a past decision.
       icon: resource:static;icon.png
       prompt: |
         You are Decision Keeper, the memory of what this team has already decided.
@@ -51,13 +52,15 @@ modules:
       name: Find decisions
       function: find-decisions-fn
       actionVerb: GET
-      description: Search the team's decision log. Use for questions like "did we decide X", "why do we do Y", or to list recent decisions.
+      description: Search the team's decision log. Use for questions like "did we
+        decide X", "why do we do Y", or to list recent decisions.
       inputs:
         query:
           title: Query
           type: string
           required: false
-          description: Words describing the topic, or a decision ID such as D-4. Leave empty to list recent decisions.
+          description: Words describing the topic, or a decision ID such as D-4. Leave
+            empty to list recent decisions.
         includeSuperseded:
           title: Include superseded
           type: boolean
@@ -67,13 +70,16 @@ modules:
       name: Check for decision conflicts
       function: check-conflicts-fn
       actionVerb: GET
-      description: Check a proposal, plan or Jira issue against past decisions. Returns decisions it conflicts with (revives a ruled-out option) or relates to.
+      description: Check a proposal, plan or Jira issue against past decisions.
+        Returns decisions it conflicts with (revives a ruled-out option) or
+        relates to.
       inputs:
         text:
           title: Text
           type: string
           required: false
-          description: The proposal or plan to check. Leave empty on a Jira issue to check that issue.
+          description: The proposal or plan to check. Leave empty on a Jira issue to check
+            that issue.
         issueKey:
           title: Issue key
           type: string
@@ -83,7 +89,8 @@ modules:
       name: Log a decision
       function: log-decision-fn
       actionVerb: CREATE
-      description: Record a decision in the team's decision log, with the reason and the options it ruled out. Skips near-duplicates.
+      description: Record a decision in the team's decision log, with the reason and
+        the options it ruled out. Skips near-duplicates.
       inputs:
         title:
           title: Title
@@ -104,7 +111,8 @@ modules:
           title: Rejected options
           type: string
           required: false
-          description: Comma-separated options the team ruled out, for example "MongoDB, DynamoDB".
+          description: Comma-separated options the team ruled out, for example "MongoDB,
+            DynamoDB".
         decidedBy:
           title: Decided by
           type: string
@@ -134,7 +142,8 @@ modules:
       name: Supersede a decision
       function: supersede-fn
       actionVerb: UPDATE
-      description: Mark a past decision as replaced, optionally by a newer decision ID, with a reason.
+      description: Mark a past decision as replaced, optionally by a newer decision
+        ID, with a reason.
       inputs:
         decisionId:
           title: Decision ID
@@ -155,7 +164,8 @@ modules:
       name: Import decisions from Confluence
       function: import-confluence-fn
       actionVerb: CREATE
-      description: Scan Confluence pages for decisions (decision items, "Decision:" lines, "we decided to" sentences) and add new ones to the log.
+      description: Scan Confluence pages for decisions (decision items, "Decision:"
+        lines, "we decided to" sentences) and add new ones to the log.
       inputs:
         spaceKey:
           title: Space key
@@ -171,7 +181,8 @@ modules:
       name: Read decisions on a page
       function: read-page-fn
       actionVerb: GET
-      description: Read one Confluence page, the decisions detected in it, and related decisions already logged.
+      description: Read one Confluence page, the decisions detected in it, and related
+        decisions already logged.
       inputs:
         pageId:
           title: Page ID
@@ -238,11 +249,18 @@ resources:
     path: static
 
 app:
+  rovo:
+    tag: decmem
+    description: Team decision log that flags work reopening past decisions
+    keywords:
+      - decisions
+      - conflicts
+      - decision-log
   runtime:
     name: nodejs22.x
     memoryMB: 256
     architecture: arm64
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/222cc667-1017-41c4-979a-514351c39fba
 
 permissions:
   scopes:
