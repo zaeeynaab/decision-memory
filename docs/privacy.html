@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Memory privacy policy</title>
+<meta name="claude:search" content="Privacy policy for Decision Memory, an Atlassian Forge app for Jira and Confluence. It explains what data the app stores, where it is kept, how long, and how to have it deleted. A plain, formal policy document set in black on white.">
+<style>
+/* VOICE: formal, plain, a well-set policy memo
+   IDEA: a printed policy sheet in a binder
+   PICTURE: a short summary table of what is stored, where, how long
+   COLOUR and TYPE: white, ink, one deep teal; Libre Caslon headings + Inter text
+   LAYOUT: one calm column, summary table first, then sections */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;600&display=swap');
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e7ecee);--sub:light-dark(#4a5058,#a9b3b8);--rule:light-dark(#d9dde1,#26343a);--accent:light-dark(#0b5d63,#5fc3c9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+h1,h2{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,44px);margin:0 0 8px}
+h2{font-size:24px;margin:40px 0 8px;padding-top:24px;border-top:1px solid var(--rule)}
+.meta{color:var(--sub);margin:0 0 28px}
+.lead{font-size:17px}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--sub);font-size:14px}
+a{color:var(--accent)}
+ul{padding-left:1.2em}li{margin:4px 0}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--sub);font-weight:600}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<h1>Decision Memory privacy policy</h1>
+<p class="meta">Effective 11 December 2026</p>
+
+<p class="lead">Decision Memory is an Atlassian Forge app for Jira and Confluence. It keeps a log of decisions your team has made and warns when new work reopens one. All data stays inside Atlassian's Forge platform on your site. The app sends nothing to any outside server or third-party AI service.</p>
+
+<table class="stack">
+<thead><tr><th>What</th><th>Where</th><th>How long</th></tr></thead>
+<tbody>
+<tr><td>Decision records: title, decision text, reason, ruled-out options, tags, dates, source link</td><td>Forge storage for your site</td><td>Until deleted in the app, or the app is uninstalled</td></tr>
+<tr><td>Atlassian account IDs of people who created, edited or acknowledged a decision</td><td>Forge storage for your site</td><td>Until deleted, or the account is closed</td></tr>
+<tr><td>Display names of page authors, saved as "decided by"</td><td>Forge storage for your site</td><td>Until deleted, or the account is closed</td></tr>
+<tr><td>Which Confluence page sections were already imported, and which issues were already warned</td><td>Forge storage and Jira issue properties</td><td>Until the app is uninstalled</td></tr>
+</tbody>
+</table>
+
+<h2>What the app reads</h2>
+<p>To find decisions, the app reads Confluence pages the app has permission to see. To check for conflicts, it reads the summary, description and labels of Jira issues when they are created or edited. It only stores the decision statements it finds, not whole pages or issues.</p>
+
+<h2>What the app writes</h2>
+<ul>
+<li>A comment on a Jira issue when the issue conflicts with a logged decision, once per decision.</li>
+<li>An issue property on that issue, so the same warning is not posted twice.</li>
+<li>Decision records in the app's own Forge storage.</li>
+</ul>
+
+<h2>Who can see it</h2>
+<p>Anyone who can use the app on your site can see the decision log. Decisions are imported from pages the app can read, so a decision from a restricted page may become visible to app users. Restrict the app's access to private spaces if that matters to you.</p>
+
+<h2>Personal data and account closure</h2>
+<p>The app uses Atlassian's personal data reporting so that when an Atlassian account is closed, the account ID and name are removed from decision records. You can also delete any decision from the Decision Log page.</p>
+
+<h2>Sharing</h2>
+<p>The app does not sell, share or transfer data to anyone. It makes no network calls outside Atlassian.</p>
+
+<h2>Deleting your data</h2>
+<p>Uninstalling the app removes its Forge storage, as Atlassian's Forge platform describes. Comments the app posted stay on Jira issues until someone deletes them.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy can go to the support contact listed on the app's installation page.</p>
+</main>
+</body>
+</html>
