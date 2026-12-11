@@ -77,4 +77,6 @@ forge install --site <site>.atlassian.net --product confluence
 
 ## Privacy
 
+Full policy: https://zaeeynaab.github.io/decision-memory/privacy.html
+
 Data stays in the app's Forge storage on the customer's site. There is no external egress and no third-party AI calls.

@@ -109,4 +109,6 @@ Atlassian Forge, Rovo agents, Rovo MCP, Jira, Confluence, Forge KVS, UI Kit, Jav
 
 **Video:** *(your public YouTube link)*
 
-**Privacy policy:** https://claude.ai/artifact/FmnuKUgVKMimA5zGGusGsd (make it public first)
+**Privacy policy:** https://zaeeynaab.github.io/decision-memory/privacy.html (after GitHub Pages is on)
+
+**Source code:** https://github.com/zaeeynaab/decision-memory
