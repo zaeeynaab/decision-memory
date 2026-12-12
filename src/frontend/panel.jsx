@@ -151,7 +151,7 @@ function App() {
         </SectionMessage>
       ) : null}
       {data.matches.length === 0 ? (
-        <Text color="color.text.subtle">No past decisions relate to this issue.</Text>
+        <Text color="color.text.subtle">{data.acknowledged.length ? 'No other past decisions relate to this issue.' : 'No past decisions relate to this issue.'}</Text>
       ) : null}
       {[...conflicts, ...related].map((d) => (
         <DecisionCard key={d.id} d={d} issueKey={data.issueKey} onAck={ack} />
