@@ -61,7 +61,10 @@ export async function findDecisions(query, { includeInactive = false, limit = 8 
 
 /** Decisions an issue (or any text) relates to or conflicts with, minus ones already acknowledged. */
 export async function checkText(text, { issueKey } = {}) {
-  const all = await listDecisions();
+  let all = await listDecisions();
+  // A decision logged from this issue is its outcome, not something it reopens.
+  const loggedHere = issueKey ? all.filter((d) => d.sourceType === 'jira' && d.sourceRef === issueKey).map((d) => d.id) : [];
+  if (loggedHere.length) all = all.filter((d) => !loggedHere.includes(d.id));
   let matches = matchDecisions(text, all, { limit: 5 });
   let acknowledged = [];
   if (issueKey) {
@@ -69,13 +72,13 @@ export async function checkText(text, { issueKey } = {}) {
     acknowledged = matches.filter((m) => ack.has(m.decision.id)).map((m) => m.decision.id);
     matches = matches.filter((m) => !ack.has(m.decision.id));
   }
-  return { matches, acknowledged };
+  return { matches, acknowledged, loggedHere };
 }
 
 export async function checkIssue(issueKey) {
   const issue = await getIssue(issueKey);
-  const { matches, acknowledged } = await checkText(issue.text, { issueKey });
-  return { issue, matches, acknowledged };
+  const { matches, acknowledged, loggedHere } = await checkText(issue.text, { issueKey });
+  return { issue, matches, acknowledged, loggedHere };
 }
 
 /**

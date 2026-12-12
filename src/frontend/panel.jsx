@@ -151,7 +151,7 @@ function App() {
         </SectionMessage>
       ) : null}
       {data.matches.length === 0 ? (
-        <Text color="color.text.subtle">{data.acknowledged.length ? 'No other past decisions relate to this issue.' : 'No past decisions relate to this issue.'}</Text>
+        <Text color="color.text.subtle">{data.acknowledged.length || (data.loggedHere && data.loggedHere.length) ? 'No other past decisions relate to this issue.' : 'No past decisions relate to this issue.'}</Text>
       ) : null}
       {[...conflicts, ...related].map((d) => (
         <DecisionCard key={d.id} d={d} issueKey={data.issueKey} onAck={ack} />
@@ -159,6 +159,11 @@ function App() {
       {data.acknowledged.length ? (
         <Text size="small" color="color.text.subtlest">
           Intentional revisits: {data.acknowledged.join(', ')}
+        </Text>
+      ) : null}
+      {data.loggedHere && data.loggedHere.length ? (
+        <Text size="small" color="color.text.subtlest">
+          Decisions logged from this issue: {data.loggedHere.join(', ')}
         </Text>
       ) : null}
       {showForm ? (

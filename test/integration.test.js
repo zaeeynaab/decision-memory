@@ -87,3 +87,16 @@ test('editing a decision on its Confluence page replaces the old version in the 
   assert.ok(ids.includes(second.imported[0].id));
   delete fixtures.pages['202'];
 });
+
+test('a decision logged from an issue never warns that same issue', async () => {
+  fixtures.issues['ENG-9'] = { key: 'ENG-9', summary: 'Add a third-party feature flag SDK to the iOS app', description: 'Roll out onboarding gradually.' };
+  const ctx = { accountId: 'acc-2', extension: { issue: { key: 'ENG-9' } } };
+  const res = await app.uiHandler.logFromIssue({
+    payload: { title: 'Use remote config for mobile feature toggles', decision: 'We will use remote config for mobile toggles.', rejectedOptions: 'third-party feature flag SDK' },
+    context: ctx,
+  });
+  assert.equal(res.created, true);
+  const panel = await app.uiHandler.issuePanel({ context: ctx });
+  assert.ok(!panel.matches.some((m) => m.id === res.decision.id), 'own decision is not a conflict');
+  assert.deepEqual(panel.loggedHere, [res.decision.id]);
+});

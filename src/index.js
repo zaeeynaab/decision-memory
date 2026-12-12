@@ -188,12 +188,13 @@ const resolver = new Resolver();
 
 resolver.define('issuePanel', async ({ context }) => {
   const key = context.extension && context.extension.issue && context.extension.issue.key;
-  const { issue, matches, acknowledged } = await checkIssue(key);
+  const { issue, matches, acknowledged, loggedHere } = await checkIssue(key);
   return {
     issueKey: key,
     issueSummary: issue.summary,
     matches: matches.map((m) => ({ ...summarize(m.decision), kind: m.kind, reason: m.reason, score: m.score })),
     acknowledged,
+    loggedHere,
   };
 });
 
