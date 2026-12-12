@@ -199,6 +199,16 @@ modules:
       title: Decision Memory
       icon: resource:static;icon.png
 
+  jira:issueContext:
+    - key: decision-context
+      resource: panel
+      resolver:
+        function: ui-resolver
+      render: native
+      title: Decision Memory
+      label: Decision Memory
+      icon: resource:static;icon.png
+
   jira:globalPage:
     - key: decision-log
       resource: log
