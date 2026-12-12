@@ -54,7 +54,7 @@ Decision Memory turns the decisions already written in Confluence into a living 
 - **MCP server.** The same tools (find, check conflicts, log, supersede) are exposed through `rovo:mcp`, so AI coding assistants can check a plan against team decisions before writing code.
 
 ### How we built it
-- **Forge only, Runs on Atlassian eligible.** Modules: `rovo:agent`, `action` (6 actions), `rovo:mcp`, `jira:issuePanel`, `jira:globalPage`, `trigger` (issue created/updated), `scheduledTrigger` (Confluence scan every 5 minutes, daily personal data report), Forge KVS storage, UI Kit.
+- **Forge only, Runs on Atlassian eligible.** Modules: `rovo:agent`, `action` (6 actions), `rovo:mcp`, `jira:issuePanel`, `jira:issueContext`, `jira:globalPage`, `trigger` (issue created/updated), `scheduledTrigger` (Confluence scan every 5 minutes, daily personal data report), Forge KVS storage, UI Kit.
 - **Decision extractor:** reads Confluence storage format, including native decision-list items, and plain-language decision statements. It splits out the reason ("because…") and the ruled-out options.
 - **Matcher:** term weighting over the decision log plus ruled-out option detection. A decision that says "a relational database instead of a document database" stores "document database" as ruled out. An issue that brings it back on the same topic is a *conflict*; one that shares the topic is *related*. It's deterministic: no LLM calls, no LLM cost, the same answer every time, and fast enough to run on every issue event.
 - **Rovo does the language work:** answering questions, explaining conflicts, and turning conversations into decision records.
