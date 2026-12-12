@@ -68,6 +68,7 @@ export function extractRejectedOptions(text) {
         .slice(0, 4)
         .join(' ')
         .replace(/[^\w+#.\s-]+$/g, '')
+        .replace(/^(?:a|an|the|any|our)\s+/i, '')
         .trim();
       const toks = tokenize(phrase);
       if (toks.length === 0) continue;
@@ -229,9 +230,10 @@ export function extractDecisionsFromStorage(storage) {
 /** Short title from a decision sentence. */
 export function titleFrom(text, maxWords = 9) {
   const words = String(text || '')
-    .replace(/^(?:we|the team)\s+(?:have\s+)?(?:decided|agreed)\s+against\s+/i, 'No ')
+    .replace(/^(?:we|the team)\s+(?:have\s+)?(?:decided|agreed)\s+against\s+(?:(?:a|an|the|any)\s+)?/i, 'No ')
     .replace(/^(?:we|the team)\s+(?:have\s+)?(?:decided|agreed|chose|chosen)\s+(?:to|that|on)\s+/i, '')
     .replace(/\s+because\b.*$/i, '')
+    .replace(/,?\s+(?:instead of|rather than)\b.*$/i, '')
     .replace(/\s+/g, ' ')
     .trim()
     .split(' ');

@@ -96,7 +96,7 @@ modules:
           title: Title
           type: string
           required: true
-          description: Short title, for example "Use PostgreSQL for the user service".
+          description: Short title, for example "Use a relational database for the user service".
         decision:
           title: Decision
           type: string
@@ -111,8 +111,8 @@ modules:
           title: Rejected options
           type: string
           required: false
-          description: Comma-separated options the team ruled out, for example "MongoDB,
-            DynamoDB".
+          description: Comma-separated options the team ruled out, for example "document database,
+            key-value store".
         decidedBy:
           title: Decided by
           type: string

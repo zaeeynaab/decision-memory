@@ -10,6 +10,7 @@ import {
   acknowledgedFor,
   hashText,
   getDecision,
+  deleteDecision,
 } from './store.js';
 import {
   getIssue,
@@ -101,6 +102,7 @@ export async function importFromConfluence({ spaceKey, sinceDays, limit = 100, a
   const pages = await searchDecisionPages({ spaceKey, sinceDays, limit });
   const imported = [];
   const duplicates = [];
+  const retired = [];
   let candidatesSeen = 0;
   for (const p of pages) {
     let page;
@@ -110,7 +112,9 @@ export async function importFromConfluence({ spaceKey, sinceDays, limit = 100, a
       continue;
     }
     const author = await authorName(page.authorId);
-    for (const c of decisionCandidatesFromPage(page)) {
+    const candidates = decisionCandidatesFromPage(page);
+    retired.push(...(await retireRemovedPageDecisions(page, candidates, { accountId })));
+    for (const c of candidates) {
       candidatesSeen++;
       const sourceKey = `${page.id}:${hashText(c.decision)}`;
       const prior = await importedRecord(sourceKey);
@@ -126,7 +130,30 @@ export async function importFromConfluence({ spaceKey, sinceDays, limit = 100, a
       else duplicates.push({ id: res.decision.id, page: page.title });
     }
   }
-  return { pagesScanned: pages.length, candidatesSeen, imported, duplicates };
+  return { pagesScanned: pages.length, candidatesSeen, imported, duplicates, retired };
+}
+
+/**
+ * A decision imported from a page whose text is no longer on that page was edited or deleted
+ * at the source. Remove it, unless a person edited it in the log: then mark it superseded.
+ */
+async function retireRemovedPageDecisions(page, candidates, { accountId } = {}) {
+  const current = new Set();
+  for (const c of candidates) {
+    const rec = await importedRecord(`${page.id}:${hashText(c.decision)}`);
+    if (rec) current.add(rec.decisionId);
+  }
+  const retired = [];
+  for (const d of await listDecisions()) {
+    if (d.sourceType !== 'confluence' || String(d.sourceRef) !== String(page.id)) continue;
+    if (d.status && d.status !== 'active') continue;
+    if (current.has(d.id)) continue;
+    const editedByPerson = (d.history || []).some((h) => h.event === 'edited' && h.by);
+    if (editedByPerson) await updateDecision(d.id, { status: 'superseded' }, { accountId });
+    else await deleteDecision(d.id);
+    retired.push({ id: d.id, title: d.title, page: page.title, removed: !editedByPerson });
+  }
+  return retired;
 }
 
 const nameCache = new Map();

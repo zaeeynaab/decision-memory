@@ -68,3 +68,22 @@ test('personal data report scrubs closed accounts', async () => {
   assert.equal(found.decisions[0].decidedBy, undefined, 'name of the closed account is gone');
   assert.ok(kvsMod);
 });
+
+test('editing a decision on its Confluence page replaces the old version in the log', async () => {
+  fixtures.pages['202'] = {
+    id: '202',
+    title: 'Mobile release train',
+    storage: '<p>We decided against hosted flag SDKs for the mobile apps because the SDK adds 4 MB.</p>',
+  };
+  const first = await app.actionImportConfluence({});
+  const oldId = first.imported.find((d) => d.page === 'Mobile release train').id;
+  fixtures.pages['202'].storage = '<p>We decided against third-party feature flag SDKs for the mobile apps because they add 4 MB.</p>';
+  const second = await app.actionImportConfluence({});
+  assert.deepEqual(second.retired.map((r) => r.id), [oldId]);
+  assert.equal(second.imported.length, 1, JSON.stringify(second));
+  const list = await app.uiHandler.listDecisions({ payload: {}, context: {} });
+  const ids = (list.decisions || list).map((d) => d.id);
+  assert.ok(!ids.includes(oldId), 'old version removed');
+  assert.ok(ids.includes(second.imported[0].id));
+  delete fixtures.pages['202'];
+});

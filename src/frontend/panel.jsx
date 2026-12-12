@@ -94,13 +94,13 @@ function LogForm({ onDone, onCancel }) {
       <Heading size="xsmall">Log a decision made in this issue</Heading>
       {msg ? <SectionMessage appearance={msg.appearance}><Text>{msg.text}</Text></SectionMessage> : null}
       <Label labelFor="dm-title">Title</Label>
-      <Textfield id="dm-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Use PostgreSQL for the user service" />
+      <Textfield id="dm-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Use a relational database for the user service" />
       <Label labelFor="dm-decision">What was decided</Label>
-      <TextArea id="dm-decision" value={decision} onChange={(e) => setDecision(e.target.value)} placeholder="We will use PostgreSQL instead of MongoDB…" />
+      <TextArea id="dm-decision" value={decision} onChange={(e) => setDecision(e.target.value)} placeholder="We will use a relational database instead of a document database…" />
       <Label labelFor="dm-why">Why</Label>
       <TextArea id="dm-why" value={rationale} onChange={(e) => setRationale(e.target.value)} placeholder="Billing needs multi-row transactions." />
       <Label labelFor="dm-rejected">Options ruled out (comma separated)</Label>
-      <Textfield id="dm-rejected" value={rejected} onChange={(e) => setRejected(e.target.value)} placeholder="MongoDB, DynamoDB" />
+      <Textfield id="dm-rejected" value={rejected} onChange={(e) => setRejected(e.target.value)} placeholder="document database, key-value store" />
       <ButtonGroup>
         <Button appearance="primary" onClick={submit} isDisabled={busy}>
           Save decision

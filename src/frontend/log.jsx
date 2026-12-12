@@ -203,7 +203,7 @@ function CheckPanel() {
   return (
     <Stack space="space.100">
       <Text>Paste a proposal, RFC summary or ticket draft to see which past decisions it touches.</Text>
-      <TextArea value={text} onChange={(e) => setText(e.target.value)} placeholder="Let's move the user service to MongoDB so profile reads are faster" />
+      <TextArea value={text} onChange={(e) => setText(e.target.value)} placeholder="Let's move the user service to a document database so profile reads are faster" />
       <Box>
         <Button appearance="primary" onClick={async () => setRes(await invoke('checkText', { text }))}>Check</Button>
       </Box>

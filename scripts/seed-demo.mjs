@@ -39,7 +39,7 @@ const PAGES = [
       p('The user service is moving off the legacy store. Billing needs to update accounts and invoices in one transaction, and the team has been burned by eventual consistency before (incident INC-214).'),
       h('Decisions'),
       decisions(
-        'Use PostgreSQL for the user service instead of MongoDB, because billing needs multi-row transactions.',
+        'Use a relational database for the user service instead of a document database, because billing needs multi-row transactions.',
         'Keep the monolith until Q3 rather than splitting into microservices; the team is too small to run more services.'
       ),
       h('Follow-ups'),
@@ -50,7 +50,7 @@ const PAGES = [
     title: 'Mobile release train - decisions',
     body: doc(
       p('Owner: Mei Chen. Last reviewed 3 June 2026.'),
-      decisions('We decided against LaunchDarkly for the mobile apps because the SDK adds 4 MB to the app size.'),
+      decisions('We decided against a third-party feature flag SDK for the mobile apps because it adds 4 MB to the app size.'),
       p('Mobile ships every two weeks. Remote config covers the few toggles we need.')
     ),
   },
@@ -74,9 +74,9 @@ const PAGES = [
 ];
 
 const ISSUES = [
-  { summary: 'Migrate user service storage to MongoDB', description: 'Profile reads are slow. MongoDB would let us store the profile document as-is and make reads faster for the user service.', expect: 'conflict with the PostgreSQL decision' },
-  { summary: 'Add LaunchDarkly feature flags to the iOS app', description: 'Product wants to roll out the new onboarding gradually on mobile using LaunchDarkly.', expect: 'conflict with the mobile decision' },
-  { summary: 'Add a read replica for the user service PostgreSQL database', description: 'Offload profile reads from the primary PostgreSQL instance.', expect: 'related, no comment' },
+  { summary: 'Migrate user service storage to a document database', description: 'Profile reads are slow. A document database would let us store the profile as-is and make reads faster for the user service.', expect: 'conflict with the database decision' },
+  { summary: 'Add a third-party feature flag SDK to the iOS app', description: 'Product wants to roll out the new onboarding gradually on mobile using a third-party feature flag SDK.', expect: 'conflict with the mobile decision' },
+  { summary: 'Add a read replica for the user service relational database', description: 'Offload profile reads from the primary relational database instance.', expect: 'related, no comment' },
   { summary: 'Fix typo in pricing page footer', description: 'The footer says "Prcing".', expect: 'nothing' },
 ];
 

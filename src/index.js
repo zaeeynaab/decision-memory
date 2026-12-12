@@ -168,7 +168,7 @@ export async function scheduledImport(event, context) {
   if (isConfluenceInstall(context)) return;
   try {
     const res = await importFromConfluence({ sinceDays: 1, limit: 25 });
-    console.log(`Scheduled import: ${res.imported.length} new decisions from ${res.pagesScanned} pages`);
+    console.log(`Scheduled import: ${res.imported.length} new decisions from ${res.pagesScanned} pages; ${res.retired.length} retired`);
   } catch (e) {
     console.error('Scheduled import failed', e);
   }
